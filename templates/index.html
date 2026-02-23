@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chama Control Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="layout">
+      <header class="hero card reveal">
+        <p class="eyebrow">Blockchain + Mobile Money</p>
+        <h1>Chama Control Panel</h1>
+        <p class="subtitle">Monitor contract data and collect M-Pesa contributions through Daraja STK Push.</p>
+      </header>
+
+      <section class="grid-two">
+        <article class="card reveal">
+          <h2>Contract Snapshot</h2>
+          <div class="stats" id="clubStats">
+            <div class="stat">
+              <span>Total Members</span>
+              <strong id="totalMembers">-</strong>
+            </div>
+            <div class="stat">
+              <span>Creator</span>
+              <strong id="creatorAddress">-</strong>
+            </div>
+            <div class="stat">
+              <span>Open Loans</span>
+              <strong id="openLoans">-</strong>
+            </div>
+          </div>
+          <button id="refreshDataBtn" class="btn ghost">Refresh Snapshot</button>
+        </article>
+
+        <article class="card reveal delay-1">
+          <h2>Make a Payment</h2>
+          <form id="stkForm" class="stack">
+            <fieldset class="payment-methods">
+              <legend>Payment Method</legend>
+              <label class="inline-option">
+                <input type="radio" name="paymentMethod" value="mpesa" checked />
+                M-Pesa (STK Push)
+              </label>
+              <label class="inline-option">
+                <input type="radio" name="paymentMethod" value="metamask" />
+                MetaMask (On-chain Deposit)
+              </label>
+            </fieldset>
+
+            <label id="phoneField">
+              Phone Number
+              <input id="phoneNumber" placeholder="2547XXXXXXXX" required />
+            </label>
+            <label id="amountLabel">
+              <span id="amountLabelText">Amount (KES)</span>
+              <input id="amount" type="number" min="1" step="1" required />
+            </label>
+            <label id="accountReferenceField">
+              Account Reference
+              <input id="accountReference" placeholder="Chama Deposit" />
+            </label>
+            <label id="transactionDescField">
+              Description
+              <input id="transactionDesc" placeholder="Monthly contribution" />
+            </label>
+            <p id="metamaskHint" class="meta hidden">
+              MetaMask flow sends a transaction to contract <code>deposit()</code> using native chain currency.
+            </p>
+            <button type="button" id="connectWalletBtn" class="btn ghost hidden">Connect MetaMask</button>
+            <p id="paymentMessage" class="meta hidden"></p>
+            <button type="submit" id="submitPaymentBtn" class="btn primary">Send STK Push</button>
+          </form>
+
+          <div id="stkQueryPanel" class="stack">
+            <label>
+              CheckoutRequestID
+              <input id="checkoutRequestID" placeholder="ws_CO_..." />
+            </label>
+            <button id="queryStatusBtn" class="btn">Query Payment Status</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid-two">
+        <article class="card reveal delay-2">
+          <div class="row-between">
+            <h2>Recent M-Pesa Transactions</h2>
+            <button id="refreshTxBtn" class="btn ghost">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Phone</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Checkout ID</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody">
+                <tr><td colspan="5">No transactions yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
